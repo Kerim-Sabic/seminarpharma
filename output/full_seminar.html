@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Can AI Pay for Itself? — A Pharmacoeconomic and Health-Economic Framework</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   Can AI Pay for Itself? — Premium Seminar Stylesheet
+   Designed for A4 print to PDF (Chromium / Edge headless)
+   ========================================================= */
+:root{
+  --ink:#0E1F33;
+  --ink-soft:#1F3753;
+  --accent:#1F6F8B;
+  --accent-deep:#0E4B63;
+  --accent-soft:#3F8FA8;
+  --teal:#458F86;
+  --warn:#9E2A2B;
+  --muted:#5A6878;
+  --vmuted:#8794A3;
+  --line:#D8DDE3;
+  --line-soft:#ECEEF1;
+  --paper:#FFFFFF;
+  --paper-soft:#F6F8FA;
+  --paper-warm:#FAF8F4;
+}
+
+*{box-sizing:border-box;}
+html{font-size:11pt;}
+body{
+  margin:0;padding:0;
+  font-family:'Source Serif 4','Georgia',serif;
+  font-weight:400;
+  color:var(--ink);background:var(--paper);
+  line-height:1.62;
+  font-feature-settings:'kern' 1,'liga' 1,'onum' 1,'pnum' 1;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:geometricPrecision;
+}
+.sans{font-family:'Inter','Helvetica Neue',Arial,sans-serif;}
+.mono{font-family:'JetBrains Mono',Consolas,monospace;}
+
+/* --- Headings ----------------------------------------------------------- */
+h1,h2,h3,h4,h5{font-family:'Inter','Helvetica Neue',Arial,sans-serif;color:var(--ink);font-weight:700;letter-spacing:-0.005em;}
+h1{font-size:32pt;line-height:1.10;margin:0 0 .4rem 0;letter-spacing:-0.02em;}
+h2{
+  font-size:15.5pt;line-height:1.3;
+  margin:2.0rem 0 .6rem 0;
+  padding-top:.4rem;
+  border-top:1pt solid var(--ink);
+}
+h2 .eyebrow{
+  display:block;
+  font-family:'Inter',sans-serif;
+  font-weight:600;
+  font-size:8.5pt;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:.35rem;
+}
+h3{font-size:12pt;font-weight:600;margin:1.2rem 0 .35rem 0;color:var(--ink);}
+h4{font-size:10.5pt;font-weight:600;margin:.9rem 0 .25rem 0;color:var(--ink);}
+
+p{margin:0 0 .65rem 0;orphans:3;widows:3;}
+a{color:var(--accent-deep);text-decoration:none;}
+a:hover{text-decoration:underline;}
+em{font-style:italic;}
+strong{font-weight:600;color:var(--ink);}
+
+/* --- Page container ----------------------------------------------------- */
+.page{max-width:170mm;margin:0 auto;padding:18mm 0;}
+
+/* --- Title page --------------------------------------------------------- */
+.titlepage{
+  min-height:255mm;
+  display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;
+  page-break-after:always;
+}
+.tp-top{display:flex;justify-content:space-between;align-items:flex-start;font-family:'Inter',sans-serif;font-size:9pt;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;}
+.tp-mark{
+  font-family:'Source Serif 4',serif;
+  font-style:italic;
+  font-size:14pt;
+  font-weight:600;
+  color:var(--ink);
+  letter-spacing:.02em;
+  text-transform:none;
+  line-height:1;
+}
+.tp-mark .dot{display:inline-block;width:6px;height:6px;background:var(--accent);border-radius:50%;vertical-align:3px;margin-right:6px;}
+
+.tp-main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:6mm 0;}
+.tp-eyebrow{
+  font-family:'Inter',sans-serif;
+  font-weight:600;
+  font-size:9.5pt;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:1.2rem;
+}
+.tp-question{
+  font-family:'Source Serif 4',serif;
+  font-style:italic;
+  font-weight:400;
+  font-size:14pt;
+  color:var(--muted);
+  margin-bottom:.6rem;
+  letter-spacing:.005em;
+}
+.tp-subtitle{
+  font-family:'Inter',sans-serif;
+  font-weight:400;
+  font-size:15pt;
+  color:var(--ink-soft);
+  margin-top:1.0rem;
+  line-height:1.35;
+  max-width:140mm;
+}
+.tp-rule{width:54mm;height:3px;background:var(--accent);margin:1.8rem 0;border:0;}
+.tp-alt{
+  font-family:'Inter',sans-serif;
+  font-size:9.5pt;color:var(--muted);
+  font-style:italic;
+  max-width:140mm;
+}
+
+.tp-bottom{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  border-top:1pt solid var(--line);
+  padding-top:1.2rem;
+  font-family:'Inter',sans-serif;
+  font-size:9.5pt;color:var(--muted);
+}
+.tp-author strong{color:var(--ink);font-weight:600;}
+.tp-author{line-height:1.7;}
+.tp-meta{text-align:right;line-height:1.7;}
+.tp-keywords{
+  margin-top:1.4rem;
+  font-family:'Inter',sans-serif;
+  font-size:8.5pt;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.tp-keywords strong{color:var(--ink);font-weight:600;letter-spacing:.16em;}
+
+/* --- Abstract callout --------------------------------------------------- */
+.abstract{
+  background:var(--paper-soft);
+  border-left:3px solid var(--accent);
+  padding:18px 24px 14px 24px;
+  margin:1.6rem 0 1.8rem 0;
+  position:relative;
+}
+.abstract .lbl{
+  font-family:'Inter',sans-serif;font-weight:600;font-size:8.5pt;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--accent);
+  margin-bottom:.5rem;display:block;
+}
+.abstract p{margin:.35rem 0;font-size:10.5pt;line-height:1.55;}
+
+/* --- KEY IDEA callout --------------------------------------------------- */
+.callout{
+  background:var(--paper-warm);
+  border-left:3px solid var(--accent);
+  padding:14px 24px;margin:1.4rem 0;
+  font-family:'Source Serif 4',serif;
+  font-style:italic;font-size:12pt;line-height:1.55;
+  color:var(--ink);
+}
+.callout .lbl{
+  font-style:normal;
+  font-family:'Inter',sans-serif;font-weight:600;font-size:8.5pt;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--accent);
+  margin-bottom:.45rem;display:block;
+}
+
+/* --- Pull quote --------------------------------------------------------- */
+.pullquote{
+  font-family:'Source Serif 4',serif;
+  font-style:italic;
+  font-size:13.5pt;
+  line-height:1.45;
+  color:var(--ink);
+  text-align:center;
+  margin:2rem 6% 1.6rem 6%;
+  position:relative;
+}
+.pullquote::before,.pullquote::after{
+  content:"";display:block;width:30mm;height:1pt;background:var(--accent);margin:0 auto 1rem auto;
+}
+.pullquote::after{margin:1rem auto 0 auto;}
+
+/* --- Section numbering chip -------------------------------------------- */
+.secnum{
+  display:inline-block;
+  font-family:'Inter',sans-serif;
+  font-weight:600;
+  font-size:8.5pt;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+
+/* --- Tables (Tufte / academic style) ----------------------------------- */
+.tbl-wrap{margin:1rem 0 1.4rem 0;page-break-inside:avoid;}
+table{
+  border-collapse:collapse;width:100%;
+  font-family:'Inter',sans-serif;
+  font-size:9.2pt;line-height:1.45;
+  color:var(--ink);
+}
+caption{
+  caption-side:top;text-align:left;
+  font-family:'Inter',sans-serif;font-weight:600;
+  color:var(--ink);font-size:9.5pt;
+  margin-bottom:.5rem;
+  padding-bottom:.35rem;
+  border-bottom:.7pt solid var(--ink);
+  letter-spacing:.005em;
+}
+caption .num{
+  display:inline-block;color:var(--accent);font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;font-size:8.5pt;
+  margin-right:.5rem;
+}
+caption .note{
+  display:block;font-weight:400;color:var(--muted);font-size:8.5pt;
+  font-style:italic;margin-top:.25rem;border:0;
+}
+thead th{
+  background:transparent;color:var(--ink);
+  font-weight:600;text-align:left;
+  padding:8px 10px 6px 10px;
+  border-bottom:.7pt solid var(--ink);
+  font-size:9pt;
+}
+tbody td{
+  padding:7px 10px;
+  border-bottom:.4pt solid var(--line-soft);
+  vertical-align:top;
+}
+tbody tr:last-child td{border-bottom:.7pt solid var(--ink);}
+table.compact td,table.compact th{padding:5px 8px;}
+.arrow-up{color:var(--teal);font-weight:600;}
+.arrow-dn{color:var(--accent-deep);font-weight:600;}
+
+/* --- Figures ------------------------------------------------------------ */
+figure{margin:1.2rem 0 1.6rem 0;page-break-inside:avoid;}
+figure svg{display:block;width:100%;height:auto;}
+figcaption{
+  font-family:'Inter',sans-serif;
+  font-size:8.8pt;color:var(--muted);
+  margin-top:.5rem;line-height:1.45;
+  padding-top:.35rem;
+  border-top:.4pt solid var(--line);
+}
+figcaption .num{
+  color:var(--accent);font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;font-size:8.2pt;
+  margin-right:.4rem;
+}
+
+/* --- Lists --------------------------------------------------------------- */
+ul,ol{margin:.4rem 0 .8rem 0;padding-left:1.2rem;}
+li{margin-bottom:.25rem;}
+ol.numbered{padding-left:1.6rem;}
+
+/* --- References --------------------------------------------------------- */
+.refs ol{
+  padding-left:1.6rem;
+  font-family:'Inter',sans-serif;
+  font-size:8.8pt;line-height:1.5;
+  column-count:1;
+}
+.refs ol li{margin-bottom:.4rem;}
+.refs ol li::marker{font-weight:600;color:var(--accent);}
+
+/* --- Dividers ----------------------------------------------------------- */
+hr.divider{border:0;border-top:.4pt solid var(--line);margin:1.4rem 0;}
+hr.thin{border:0;border-top:.4pt solid var(--line-soft);margin:1rem 0;}
+
+/* --- Inline citation refs ----------------------------------------------- */
+.cite{color:var(--accent-deep);font-feature-settings:'sups' 1;}
+
+/* --- Print rules -------------------------------------------------------- */
+@media print{
+  html{font-size:10.5pt;}
+  body{margin:0;}
+  .page{max-width:none;margin:0;padding:0;}
+
+  @page{
+    size:A4;
+    margin:20mm 22mm 22mm 22mm;
+    @bottom-left{
+      content:"Can AI Pay for Itself?";
+      font-family:'Inter',sans-serif;font-size:8pt;color:#8794A3;
+      letter-spacing:.10em;
+    }
+    @bottom-right{
+      content:counter(page) " · " counter(pages);
+      font-family:'Inter',sans-serif;font-size:8pt;color:#8794A3;
+    }
+  }
+  @page :first{
+    margin:18mm 22mm 18mm 22mm;
+    @bottom-left{content:none;}
+    @bottom-right{content:none;}
+  }
+
+  h2{page-break-after:avoid;break-after:avoid;}
+  h3,h4{page-break-after:avoid;break-after:avoid;}
+  .tbl-wrap,figure{page-break-inside:avoid;break-inside:avoid;}
+  .abstract,.callout,.pullquote{page-break-inside:avoid;break-inside:avoid;}
+  .titlepage{page-break-after:always;break-after:page;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ============================================================ -->
+<!-- TITLE PAGE                                                    -->
+<!-- ============================================================ -->
+<section class="titlepage">
+
+  <header class="tp-top">
+    <span class="tp-mark"><span class="dot"></span>Seminar in pharmacoeconomics &amp; digital health</span>
+    <span>2026</span>
+  </header>
+
+  <div class="tp-main">
+    <div class="tp-eyebrow">A pharmacoeconomic &amp; health-economic framework</div>
+    <p class="tp-question">A question for healthcare, payers, and policy.</p>
+    <h1>Can AI Pay<br>for Itself?</h1>
+    <hr class="tp-rule">
+    <p class="tp-subtitle">A pharmacoeconomic and health-economic framework for evaluating artificial intelligence in healthcare decision-making.</p>
+    <p class="tp-alt"><em>Alternative academic title — </em>Beyond Accuracy: Evaluating the Economic Value of Artificial Intelligence in Healthcare Decision-Making.</p>
+  </div>
+
+  <footer>
+    <div class="tp-bottom">
+      <div class="tp-author">
+        <strong>Author</strong>&nbsp;&nbsp;Kerim Šabić<br>
+        <strong>Institution</strong>&nbsp;&nbsp;SSST (Sarajevo School of Science and Technology)<br>
+        <strong>Course</strong>&nbsp;&nbsp;Seminar in Pharmacoeconomics &amp; Digital Health
+      </div>
+      <div class="tp-meta">
+        <strong>Date</strong>&nbsp;&nbsp;2026<br>
+        <strong>Pages</strong>&nbsp;&nbsp;~18<br>
+        <strong>Words</strong>&nbsp;&nbsp;~3 700
+      </div>
+    </div>
+    <p class="tp-keywords"><strong>Keywords —</strong> artificial intelligence&nbsp;·&nbsp;pharmacoeconomics&nbsp;·&nbsp;health technology assessment&nbsp;·&nbsp;cost-effectiveness&nbsp;·&nbsp;antimicrobial stewardship&nbsp;·&nbsp;value-based healthcare</p>
+  </footer>
+
+</section>
+
+<!-- ============================================================ -->
+<!-- ABSTRACT                                                      -->
+<!-- ============================================================ -->
+<section class="abstract">
+  <span class="lbl">Abstract</span>
+  <p><strong>Background.</strong> Artificial intelligence (AI) is increasingly proposed as a response to rising costs, workforce shortages, and inconsistent quality in healthcare. Most published evaluations, however, report only diagnostic accuracy.</p>
+  <p><strong>Problem.</strong> Healthcare systems do not adopt technologies because they are accurate; they adopt them when they create measurable value. Two recent systematic reviews confirm that prospective economic evaluations remain rare and that reporting quality is uneven.</p>
+  <p><strong>Aim.</strong> This seminar paper argues that AI in healthcare should be evaluated not only as a clinical technology but as an economic intervention, and proposes a structured framework for doing so.</p>
+  <p><strong>Approach.</strong> Drawing on health technology assessment methodology, pharmacoeconomic principles, and the emerging AI reporting standards (DECIDE-AI, TRIPOD+AI, CHEERS 2022, NICE ESF), the paper develops the <strong>AI Health-Economic Value (AI-HEV) Framework</strong> across five domains: clinical effectiveness, economic efficiency, implementation cost, equity and access, and long-term system impact. A hypothetical evaluation plan for AI-supported antibiotic prescribing illustrates the framework.</p>
+  <p><strong>Main contribution.</strong> Each domain is anchored to an established methodological tradition — TRIPOD+AI and DECIDE-AI, CHEERS 2022 and the NICE Evidence Standards Framework, implementation science, the equity and bias literature, and value-based and system-level evidence — so the framework is usable at HTA-style review without inventing new methodology.</p>
+  <p><strong>Conclusion.</strong> The decisive question for healthcare AI is not whether the algorithm works, but whether deployment delivers better outcomes per unit of cost, risk, and burden than the alternative.</p>
+</section>
+
+<!-- ============================================================ -->
+<!-- 1. INTRODUCTION                                               -->
+<!-- ============================================================ -->
+<h2><span class="eyebrow">Section 01</span>Introduction</h2>
+
+<p>Healthcare systems across the OECD are under simultaneous pressure: aging populations, chronic-disease prevalence, workforce shortages, and constrained budgets.<span class="cite">26</span> In this environment, artificial intelligence is repeatedly proposed as part of the solution — for diagnostics, triage, decision support, prescribing, documentation, and population management.<span class="cite">1,2,4</span> The volume of published AI-in-medicine research has grown by orders of magnitude in less than a decade.</p>
+
+<p>The conversation has nevertheless remained narrow. Most papers, and most regulatory submissions, still report a single primary endpoint: diagnostic accuracy on retrospective data. A widely cited meta-analysis of imaging AI concluded that performance is broadly comparable to that of clinicians on curated datasets but that external validation is sparse.<span class="cite">15</span> A subsequent external validation of a deployed proprietary sepsis prediction model — used at over one hundred US hospitals — showed substantially worse real-world discrimination than the developer's published figures suggested.<span class="cite">16</span> Accuracy on a test set is not the same as value in a hospital.</p>
+
+<p>Healthcare technologies are evaluated by payers, hospitals, and ministries through health technology assessment (HTA) and pharmacoeconomic methods that emphasise outcomes per unit of cost.<span class="cite">5,6,7,20</span> These methods were built for drugs and devices, but they apply — with adaptation — to software-based tools, including AI. Two recent systematic reviews of economic evaluations of healthcare AI converge on the same conclusion: most are modelling studies rather than prospective trials, and the field still lacks consistent reporting.<span class="cite">11,12</span> The evidence gap is not that AI is too new to evaluate; it is that the evaluations that do exist are heterogeneous, partial, and dominated by short-horizon claims about model accuracy.</p>
+
+<p>This seminar paper takes the position that the central question for healthcare AI is not <em>"does the AI work?"</em> but <em>"does the AI improve value enough to justify its cost, implementation burden, and risk?"</em> The paper outlines key health-economic concepts, maps the pathways through which AI may generate value, proposes a structured framework for evaluation, and applies that framework to a hypothetical AI-supported antibiotic stewardship intervention.</p>
+
+<!-- ============================================================ -->
+<!-- 2. METHODOLOGICAL NOTE                                        -->
+<!-- ============================================================ -->
+<h2><span class="eyebrow">Section 02</span>Methodological note</h2>
+
+<p>This is a structured narrative seminar paper, not a completed systematic review or a formal cost-effectiveness model. Its purpose is to synthesise existing methods and evidence into a usable evaluation framework rather than to generate new empirical results.</p>
+
+<p>Sources were drawn from — and further reading is recommended in — PubMed, Google Scholar, WHO, OECD, NICE, ISPOR, HTAi, <em>Value in Health</em>, <em>Lancet Digital Health</em>, <em>BMJ</em>, <em>JMIR</em>, and <em>npj Digital Medicine</em>. The search concepts combined healthcare AI with economic evaluation, cost-effectiveness, health technology assessment, pharmacoeconomics, implementation cost, antibiotic stewardship, decision support, QALY, ICER, and budget impact analysis. Inclusion priority was given to systematic reviews, HTA guidance, reporting standards, economic evaluations, implementation studies, and foundational pharmacoeconomic texts.</p>
+
+<p>The limitation is stated plainly: this is a single-reviewer narrative synthesis, not a PRISMA systematic review, and it does not report an original economic model. The corresponding strength is that this scope is appropriate to a seminar paper and provides a defensible foundation for a future scoping review or conceptual framework paper. The full search strategy is documented in the accompanying <span class="mono" style="font-size:9pt">research/search_strategy.md</span>.</p>
+
+<!-- ============================================================ -->
+<!-- 3. EVIDENCE BASE AT A GLANCE                                  -->
+<!-- ============================================================ -->
+<h2><span class="eyebrow">Section 03</span>Evidence base at a glance</h2>
+
+<p>Before developing the framework, it is worth being explicit about what the underlying evidence base does and does not establish. Table 1 summarises the main evidence areas, representative sources, what each supports, and where uncertainty remains. The recurring pattern is that the <em>methods</em> for evaluation are mature, but their <em>application to AI</em> — especially prospective and economic application — is still thin.</p>
+
+<div class="tbl-wrap">
+<table>
+  <caption><span class="num">Table 01</span>Evidence base at a glance
+    <span class="note">Representative sources are illustrative, not exhaustive. Strength of evidence for each cited claim is graded in <span class="mono">research/evidence_matrix.md</span>.</span>
+  </caption>
+  <thead><tr><th style="width:21%">Evidence area</th><th style="width:23%">Representative sources</th><th style="width:28%">What the evidence supports</th><th>Remaining uncertainty</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Health-economic evaluation methods</strong></td><td>Drummond 2015; Sanders 2016; CHEERS 2022</td><td>Mature methods (CEA, CUA, BIA, ICER) for valuing any health technology.</td><td>How best to adapt them to software that learns and updates after deployment.</td></tr>
+    <tr><td><strong>AI reporting &amp; evaluation standards</strong></td><td>TRIPOD+AI; DECIDE-AI; STARD-AI; NICE ESF</td><td>Agreed reporting items for prediction models and early clinical evaluation.</td><td>Limited uptake; few economic items; no single accepted AI-specific HTA standard.</td></tr>
+    <tr><td><strong>AI economic evaluation literature</strong></td><td>Wolff 2020; Voets 2022; Khanna 2022</td><td>Economic evaluations of AI exist and are growing.</td><td>Mostly modelling studies; few prospective; heterogeneous and often optimistic methods.</td></tr>
+    <tr><td><strong>AI implementation &amp; workflow evidence</strong></td><td>Sendak 2020; Sutton 2020; Cresswell 2020; Charow 2021</td><td>Realised value depends on integration, alert design, governance, and training.</td><td>Implementation and total-cost-of-ownership are rarely reported transparently.</td></tr>
+    <tr><td><strong>Algorithmic bias &amp; equity</strong></td><td>Obermeyer 2019; WHO 2021</td><td>Deployed algorithms can encode and amplify existing bias.</td><td>How to integrate equity formally into economic evaluation.</td></tr>
+    <tr><td><strong>Antibiotic stewardship / AMR</strong></td><td>Murray 2022; WHO 2015; Rawson 2017</td><td>Large AMR burden; decision support can improve prescribing appropriateness.</td><td>Cost-effectiveness of AI-specific stewardship tools is largely untested.</td></tr>
+    <tr><td><strong>Value-based healthcare</strong></td><td>Porter 2010; OECD 2023</td><td>Outcome-per-cost is the accepted basis for adoption decisions.</td><td>Translating system-level value into hospital-level decisions and budgets.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ============================================================ -->
+<!-- 4. CONCEPTUAL BACKGROUND                                      -->
+<!-- ============================================================ -->
+<h2><span class="eyebrow">Section 04</span>Conceptual background</h2>
+
+<p>Health economics studies how scarce resources are allocated across health needs. Pharmacoeconomics applies the same logic specifically to medicines and prescribing. HTA combines clinical, economic, ethical, and organisational evidence to inform whether — and how — a technology should be used in routine care.<span class="cite">5,6</span> The methodological toolkit is well established and includes cost-effectiveness analysis (CEA), cost-utility analysis (CUA) using quality-adjusted life years (QALYs), budget impact analysis (BIA), and value-based frameworks that organise outcomes per unit of cost.<span class="cite">6,7,8,20</span> Real-world evidence (RWE) — evidence drawn from routine practice rather than controlled trials — has become increasingly important for technologies that change after deployment, including AI.</p>
+
+<p>These concepts are not exotic. They are simply the lens through which payers and ministries already make adoption decisions. The seminar's premise is that the same lens should apply to AI.</p>
+
+<div class="tbl-wrap">
+<table>
+  <caption><span class="num">Table 02</span>Key health-economic concepts relevant to AI evaluation
+    <span class="note">Adapted from Drummond et al. 2015; Sanders et al. 2016; Husereau et al. 2022; NICE 2022; Porter 2010.</span>
+  </caption>
+  <thead><tr><th style="width:24%">Concept</th><th style="width:34%">Plain explanation</th><th>Why it matters for AI in healthcare</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Healthcare economics</strong></td><td>Allocation of scarce resources across health needs.</td><td>AI competes with many claims on the same budget; opportunity cost is real.</td></tr>
+    <tr><td><strong>Pharmacoeconomics</strong></td><td>Economic evaluation of medicines and prescribing.</td><td>AI tools that influence prescribing shift drug spend and outcomes.</td></tr>
+    <tr><td><strong>Health technology assessment</strong></td><td>Multidisciplinary evaluation of a health technology.</td><td>Payers expect HTA-style evidence; AI is increasingly within scope.</td></tr>
+    <tr><td><strong>CEA / CUA</strong></td><td>Cost per clinical outcome / cost per QALY.</td><td>The most common economic questions asked of an AI tool.</td></tr>
+    <tr><td><strong>Budget impact analysis</strong></td><td>Affordability for a defined payer over a defined horizon.</td><td>Adoption depends on short-term affordability, not only long-term value.</td></tr>
+    <tr><td><strong>QALY / ICER</strong></td><td>Outcome metric and incremental cost ratio.</td><td>Enable comparison across very different clinical areas.</td></tr>
+    <tr><td><strong>Value-based healthcare</strong></td><td>Outcomes that matter to patients per unit of cost.</td><td>Reframes AI evaluation from accuracy toward outcome-per-cost.</td></tr>
+    <tr><td><strong>Real-world evidence</strong></td><td>Evidence from routine practice.</td><td>Essential for ongoing reassessment of tools that drift.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ============================================================ -->
+<!-- 5. WHY ACCURACY IS NOT ENOUGH                                 -->
+<!-- ============================================================ -->
+<h2><span class="eyebrow">Section 05</span>Why accuracy is not enough</h2>
+
+<p>Accuracy is a necessary condition for value, not proof of it. The distance between a good model and a good investment can be described as a chain of conditional steps, each of which can break on its own.</p>
+
+<p><strong>Accuracy does not guarantee clinical adoption.</strong> A model that performs well on retrospective data may never be trusted, surfaced at the right moment, or integrated into the workflow.</p>
+<p><strong>Clinical adoption does not guarantee improved outcomes.</strong> A recommendation that is displayed but routinely overridden — or that merely triggers more downstream tests — changes the process without changing what happens to patients.</p>
+<p><strong>Improved outcomes do not guarantee affordability.</strong> A tool can improve outcomes and still cost more than a system is willing to pay per unit of benefit, once integration, monitoring, and retraining are counted.</p>
+<p><strong>Affordability does not guarantee equity.</strong> A tool that is cost-effective on average can still widen disparities if it performs worse for under-represented groups, as documented bias cases show.<span class="cite">18</span></p>
+
+<p>It follows that a serious evaluation of AI must connect model performance to its clinical, economic, workflow, and system-level consequences — rather than stopping at the first link in the chain. This is the logic the rest of the paper operationalises.</p>
+
+<div class="callout">
+  <span class="lbl">Evaluation principle</span>
+  An AI tool should be assessed not by what it predicts in isolation, but by what changes after it is deployed.
+</div>
+
+<!-- ============================================================ -->
+<!-- 6. HOW AI CREATES ECONOMIC VALUE                              -->
+<!-- ============================================================ -->
+<h2><span class="eyebrow">Section 06</span>How AI creates economic value in healthcare</h2>
+
+<p>When AI generates economic value, it does so through a small set of recognisable pathways. It may reduce unnecessary diagnostic testing; reduce missed or delayed diagnoses; shorten time-to-treatment; reduce hospital length of stay; prevent adverse drug events; improve prescribing appropriateness; reduce broad-spectrum antibiotic use; improve adherence; reduce administrative burden on clinicians; and free specialist capacity for higher-value work.<span class="cite">1,11,12,19</span> These pathways are not guaranteed — they are mechanistic claims that have to be demonstrated in deployment.</p>
+
+<p>The value pathways differ substantially across use cases. Diagnostic imaging AI typically creates value through earlier or more consistent detection; AI-assisted prescribing through avoided harms; bed and flow management through capacity recovery; remote monitoring through avoided admissions. The structure of the value claim drives the structure of the evidence required.</p>
+
+<figure>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">
+    <defs>
+      <linearGradient id="f1box" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#F6F8FA"/>
+      </linearGradient>
+      <marker id="f1arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#1F6F8B"/>
+      </marker>
+      <filter id="f1soft" x="-10%" y="-10%" width="120%" height="120%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="2"/><feOffset dx="0" dy="2" result="offsetblur"/>
+        <feComponentTransfer><feFuncA type="linear" slope="0.13"/></feComponentTransfer>
+        <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <rect x="0" y="0" width="900" height="640" fill="#FFFFFF"/>
+    <text x="50" y="42" font-size="11" font-weight="600" fill="#1F6F8B" letter-spacing="3">FIGURE 01</text>
+    <text x="50" y="70" font-size="20" font-weight="700" fill="#0E1F33">From clinical accuracy to economic value</text>
+    <text x="50" y="90" font-size="11" fill="#5A6878">A linear translation chain: technical performance becomes value only through deployment and outcomes.</text>
+    <line x1="50" y1="100" x2="850" y2="100" stroke="#D8DDE3" stroke-width="0.6"/>
+
+    <g filter="url(#f1soft)">
+      <rect x="220" y="125" width="460" height="64" rx="6" fill="url(#f1box)" stroke="#0E1F33" stroke-width="1"/>
+      <text x="450" y="153" text-anchor="middle" font-size="14" font-weight="700" fill="#0E1F33">AI model performance</text>
+      <text x="450" y="173" text-anchor="middle" font-size="11" fill="#5A6878">AUC, sensitivity, specificity on validation data</text>
+
+      <rect x="220" y="220" width="460" height="64" rx="6" fill="url(#f1box)" stroke="#0E1F33" stroke-width="1"/>
+      <text x="450" y="248" text-anchor="middle" font-size="14" font-weight="700" fill="#0E1F33">Clinical decision support</text>
+      <text x="450" y="268" text-anchor="middle" font-size="11" fill="#5A6878">Recommendation surfaced in workflow at the right moment</text>
+
+      <rect x="220" y="315" width="460" height="64" rx="6" fill="url(#f1box)" stroke="#0E1F33" stroke-width="1"/>
+      <text x="450" y="343" text-anchor="middle" font-size="14" font-weight="700" fill="#0E1F33">Better clinical decision</text>
+      <text x="450" y="363" text-anchor="middle" font-size="11" fill="#5A6878">Clinician accepts, adapts, or overrides — informed action follows</text>
+
+      <rect x="220" y="410" width="460" height="64" rx="6" fill="url(#f1box)" stroke="#1F6F8B" stroke-width="1.4"/>
+      <text x="450" y="438" text-anchor="middle" font-size="14" font-weight="700" fill="#0E1F33">Reduced waste, improved outcome</text>
+      <text x="450" y="458" text-anchor="middle" font-size="11" fill="#5A6878">Fewer ADEs, shorter LOS, fewer unnecessary tests, earlier intervention</text>
+
+      <rect x="220" y="505" width="460" height="64" rx="6" fill="#0E1F33" stroke="#0E1F33" stroke-width="1"/>
+      <text x="450" y="533" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">Economic value</text>
+      <text x="450" y="553" text-anchor="middle" font-size="11" fill="#C2CCD6">Lower cost per outcome; improved value to patient, payer, and system</text>
+    </g>
+    <line x1="450" y1="189" x2="450" y2="220" stroke="#1F6F8B" stroke-width="2" marker-end="url(#f1arr)"/>
+    <line x1="450" y1="284" x2="450" y2="315" stroke="#1F6F8B" stroke-width="2" marker-end="url(#f1arr)"/>
+    <line x1="450" y1="379" x2="450" y2="410" stroke="#1F6F8B" stroke-width="2" marker-end="url(#f1arr)"/>
+    <line x1="450" y1="474" x2="450" y2="505" stroke="#1F6F8B" stroke-width="2" marker-end="url(#f1arr)"/>
+
+    <g font-size="10.5" fill="#9E2A2B" font-style="italic">
+      <text x="700" y="225">↳ fails if not integrated</text>
+      <text x="700" y="320">↳ fails if alert fatigue / mistrust</text>
+      <text x="700" y="415">↳ fails if no measured outcome</text>
+      <text x="700" y="510">↳ fails if cost &gt; value released</text>
+    </g>
+  </svg>
+  <figcaption><span class="num">Figure 01</span>The economic value of healthcare AI depends on the entire translation chain — not on model accuracy alone. Each transition has a known failure mode that has been documented in the deployment literature.</figcaption>
+</figure>
+
+<p>The recurring theme is translation. A model that achieves an AUC of 0.94 on retrospective data may still fail to release value in a hospital if it is not integrated into the workflow, if its alerts are routinely overridden, or if it generates more tests than it averts.</p>
+
+<div class="tbl-wrap">
+<table>
+  <caption><span class="num">Table 03</span>Economic value pathways of AI in healthcare
+    <span class="note">Value pathways are mechanistic, not guaranteed. Realised value depends on validation, workflow integration, and local context. Adapted from Wolff et al. 2020; Voets et al. 2022; Khanna et al. 2022; Sutton et al. 2020.</span>
+  </caption>
+  <thead><tr><th style="width:24%">AI use case</th><th style="width:30%">Mechanism of value creation</th><th style="width:26%">Possible economic outcome</th><th>Example metric</th></tr></thead>
+  <tbody>
+    <tr><td>Diagnostic imaging AI</td><td>Earlier, more consistent detection; reduces missed findings.</td><td>Avoided late-stage treatment; reduced re-reads.</td><td>Cost per cancer detected</td></tr>
+    <tr><td>AI-supported prescribing</td><td>Surfaces interactions, dose errors, guideline mismatches at order entry.</td><td>Fewer ADEs; fewer escalations.</td><td>ADE rate; cost avoided</td></tr>
+    <tr><td>Antibiotic stewardship AI</td><td>Recommends narrowest effective therapy; supports de-escalation.</td><td>Reduced broad-spectrum use; shorter LOS; deferred resistance cost.</td><td>DDD / 1 000 pt-days; LOS</td></tr>
+    <tr><td>Clinical decision support</td><td>Reduces variation; nudges evidence-based pathways.</td><td>Lower variance in per-episode cost.</td><td>Guideline-concordant care rate</td></tr>
+    <tr><td>Bed and flow management</td><td>Predicts discharges, transfers, demand peaks.</td><td>Better capacity use; fewer cancelled cases.</td><td>Bed-days saved</td></tr>
+    <tr><td>Triage and risk prediction</td><td>Identifies deterioration earlier.</td><td>Avoided ICU admission; reduced mortality when action follows.</td><td>Time-to-treatment</td></tr>
+    <tr><td>Remote monitoring with AI</td><td>Detects clinically meaningful changes at home.</td><td>Fewer avoidable admissions.</td><td>Admissions / 1 000 monitored</td></tr>
+    <tr><td>Administrative automation</td><td>Reduces clinician time on non-clinical tasks.</td><td>Recovered clinical capacity.</td><td>Minutes recovered per shift</td></tr>
+    <tr><td>AI-assisted HTA</td><td>Speeds literature screening and modelling.</td><td>Faster, cheaper appraisals.</td><td>Appraisal cycle time</td></tr>
+    <tr><td>Patient-facing AI tools</td><td>Improves literacy and adherence between visits.</td><td>Better adherence; fewer unnecessary contacts.</td><td>Medication possession ratio</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ============================================================ -->
+<!-- 4. PHARMACOECONOMIC APPLICATIONS                              -->
+<!-- ============================================================ -->
+<h2><span class="eyebrow">Section 07</span>Pharmacoeconomic applications of AI</h2>
+
+<p>Pharmacoeconomics is one of the most tractable settings in which to evaluate AI, because the relevant outcomes — prescribing appropriateness, adverse events, length of stay, drug spend — are routinely captured in EHRs and pharmacy systems. AI is being applied across drug selection, dose optimisation, oncology regimen choice, adverse-event prediction, adherence support, formulary decision support, personalised medicine, and real-world evidence generation.<span class="cite">13,17,19,23</span></p>
+
+<p>The single clearest pharmacoeconomic case is antibiotic stewardship. Antimicrobial resistance is a public-health emergency: an estimated 1.27 million deaths were directly attributable to bacterial AMR in 2019,<span class="cite">21</span> and the WHO has identified stewardship as a global priority.<span class="cite">22</span> Inappropriate prescribing — both over-treatment and broad-spectrum overuse — is a major contributor. A 2017 systematic review of clinical decision support systems for antimicrobial management concluded that such systems can improve appropriateness but that evidence on cost-effectiveness is still limited.<span class="cite">23</span></p>
+
+<p>This needs to be stated with discipline. AI-guided antibiotic prescribing could, in principle, improve clinical outcomes while reducing inappropriate prescriptions, unnecessary broad-spectrum use, antibiotic-associated adverse events, readmissions, and downstream costs. It could also, if poorly implemented, increase costs by generating more tests or undermining clinician trust. Outcomes depend on validation, workflow integration, local resistance data, physician adoption, and ongoing monitoring.</p>
+
+<div class="tbl-wrap">
+<table>
+  <caption><span class="num">Table 04</span>Pharmacoeconomic applications of AI
+    <span class="note">All benefits are conditional on validation, integration, and continuous evaluation.</span>
+  </caption>
+  <thead><tr><th style="width:24%">Application</th><th style="width:26%">Pharmacoeconomic relevance</th><th style="width:25%">Potential benefit</th><th>Key risk / limitation</th></tr></thead>
+  <tbody>
+    <tr><td>AI-guided drug selection</td><td>Right drug to right patient earlier.</td><td>Fewer ineffective cycles; lower cost per responder.</td><td>Algorithmic lock-in; limited interpretability.</td></tr>
+    <tr><td>AI antibiotic stewardship</td><td>Reduces broad-spectrum use; supports de-escalation.</td><td>Lower drug cost; shorter LOS; reduced resistance pressure.</td><td>Local variability; needs continuous recalibration.</td></tr>
+    <tr><td>Oncology treatment optimisation</td><td>Regimen choice; toxicity prediction.</td><td>Higher response per €; fewer toxicity admissions.</td><td>Training-data skew; equity risk.</td></tr>
+    <tr><td>Adverse drug event prediction</td><td>Flags high-risk patients before harm.</td><td>Avoided hospitalisations; lower legal risk.</td><td>False positives → over-monitoring.</td></tr>
+    <tr><td>Adherence support</td><td>Personalises reminders; early non-adherence detection.</td><td>Better long-term outcomes.</td><td>Digital divide.</td></tr>
+    <tr><td>Formulary decision support</td><td>RWE-informed formulary decisions.</td><td>More evidence-based formulary.</td><td>Data completeness; historical bias.</td></tr>
+    <tr><td>Personalised medicine</td><td>Combines clinical, genomic, PGx data.</td><td>Higher value per dose; less trial-and-error.</td><td>Infrastructure cost; access inequity.</td></tr>
+    <tr><td>RWE generation</td><td>Mines EHRs post-launch.</td><td>Faster, cheaper RWE for HTA reassessment.</td><td>Data quality; selection bias.</td></tr>
+    <tr><td>Reducing ineffective cycles</td><td>Predicts non-response early.</td><td>Less wasted spend; less prolonged ineffective therapy.</td><td>Needs longitudinal data + clinical buy-in.</td></tr>
+    <tr><td>AMR modelling</td><td>Forecasts resistance trends.</td><td>Better national policy; deferred catastrophic costs.</td><td>Long horizons → high uncertainty.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ============================================================ -->
+<!-- 5. FRAMEWORK                                                  -->
+<!-- ============================================================ -->
+<h2><span class="eyebrow">Section 08</span>A proposed framework: AI Health-Economic Value</h2>
+
+<p>A useful evaluation framework needs to be simple enough to apply, broad enough to cover the relevant evidence, and specific enough to be defensible. The framework proposed here — the <strong>AI Health-Economic Value (AI-HEV) Framework</strong> — has five domains.</p>
+
+<p><strong>1. Clinical effectiveness.</strong> Does the AI improve patient-relevant outcomes in real-world deployment, not only on retrospective data? Anchored in TRIPOD+AI<span class="cite">10</span> and DECIDE-AI.<span class="cite">9</span></p>
+<p><strong>2. Economic efficiency.</strong> Does the AI improve outcomes at acceptable cost? Anchored in CHEERS 2022<span class="cite">8</span> and NICE Evidence Standards Framework Tier C.<span class="cite">5</span></p>
+<p><strong>3. Implementation cost.</strong> What is the full lifecycle cost beyond the licence fee, including integration, training, monitoring, governance, retraining, and decommissioning? Anchored in implementation-science methods<span class="cite">17,29</span> and routine activity-based costing.</p>
+<p><strong>4. Equity and access.</strong> Does the AI widen or narrow disparities across age, sex, ethnicity, socioeconomic status, and geography? Anchored in WHO guidance<span class="cite">4</span> and the empirical bias literature.<span class="cite">18</span></p>
+<p><strong>5. Long-term system impact.</strong> Does deployment leave the health system more sustainable: better workforce capacity, better data infrastructure, better resilience to threats such as AMR? Anchored in Porter's value framework<span class="cite">20</span> and OECD system-level evidence.<span class="cite">26</span></p>
+
+<figure>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">
+    <defs>
+      <radialGradient id="f2hub" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#1F3753"/><stop offset="100%" stop-color="#0E1F33"/>
+      </radialGradient>
+      <filter id="f2soft" x="-10%" y="-10%" width="120%" height="120%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="2"/><feOffset dx="0" dy="2" result="offsetblur"/>
+        <feComponentTransfer><feFuncA type="linear" slope="0.13"/></feComponentTransfer>
+        <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <rect x="0" y="0" width="900" height="700" fill="#FFFFFF"/>
+    <text x="50" y="42" font-size="11" font-weight="600" fill="#1F6F8B" letter-spacing="3">FIGURE 02</text>
+    <text x="50" y="70" font-size="20" font-weight="700" fill="#0E1F33">The AI Health-Economic Value (AI-HEV) Framework</text>
+    <text x="50" y="90" font-size="11" fill="#5A6878">Five domains for evaluating AI as both a clinical and an economic intervention.</text>
+    <line x1="50" y1="100" x2="850" y2="100" stroke="#D8DDE3" stroke-width="0.6"/>
+
+    <g filter="url(#f2soft)"><circle cx="450" cy="395" r="92" fill="url(#f2hub)"/></g>
+    <text x="450" y="382" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">AI in</text>
+    <text x="450" y="402" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">healthcare</text>
+    <text x="450" y="424" text-anchor="middle" font-size="10.5" fill="#C2CCD6">evaluated as a</text>
+    <text x="450" y="440" text-anchor="middle" font-size="10.5" fill="#C2CCD6">value intervention</text>
+
+    <!-- Domain 1 — top -->
+    <g filter="url(#f2soft)"><rect x="305" y="135" width="290" height="76" rx="6" fill="#FFFFFF" stroke="#0E1F33" stroke-width="1.2"/></g>
+    <circle cx="335" cy="165" r="13" fill="#0E1F33"/><text x="335" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">1</text>
+    <text x="360" y="161" font-size="13" font-weight="700" fill="#0E1F33">Clinical effectiveness</text>
+    <text x="360" y="181" font-size="10.5" fill="#5A6878">Does it improve patient outcomes</text>
+    <text x="360" y="196" font-size="10.5" fill="#5A6878">in real-world deployment?</text>
+
+    <!-- Domain 2 — top right -->
+    <g filter="url(#f2soft)"><rect x="640" y="310" width="240" height="76" rx="6" fill="#FFFFFF" stroke="#1F6F8B" stroke-width="1.2"/></g>
+    <circle cx="670" cy="340" r="13" fill="#1F6F8B"/><text x="670" y="345" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">2</text>
+    <text x="695" y="336" font-size="13" font-weight="700" fill="#0E1F33">Economic efficiency</text>
+    <text x="695" y="356" font-size="10.5" fill="#5A6878">Does it improve outcomes</text>
+    <text x="695" y="371" font-size="10.5" fill="#5A6878">at acceptable cost?</text>
+
+    <!-- Domain 3 — bottom right -->
+    <g filter="url(#f2soft)"><rect x="600" y="525" width="270" height="76" rx="6" fill="#FFFFFF" stroke="#1F6F8B" stroke-width="1.2"/></g>
+    <circle cx="630" cy="555" r="13" fill="#1F6F8B"/><text x="630" y="560" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">3</text>
+    <text x="655" y="551" font-size="13" font-weight="700" fill="#0E1F33">Implementation cost</text>
+    <text x="655" y="571" font-size="10.5" fill="#5A6878">What is the full lifecycle cost</text>
+    <text x="655" y="586" font-size="10.5" fill="#5A6878">beyond the licence fee?</text>
+
+    <!-- Domain 4 — bottom left -->
+    <g filter="url(#f2soft)"><rect x="30" y="525" width="260" height="76" rx="6" fill="#FFFFFF" stroke="#458F86" stroke-width="1.2"/></g>
+    <circle cx="60" cy="555" r="13" fill="#458F86"/><text x="60" y="560" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">4</text>
+    <text x="85" y="551" font-size="13" font-weight="700" fill="#0E1F33">Equity and access</text>
+    <text x="85" y="571" font-size="10.5" fill="#5A6878">Does it widen or narrow</text>
+    <text x="85" y="586" font-size="10.5" fill="#5A6878">disparities across patients?</text>
+
+    <!-- Domain 5 — top left -->
+    <g filter="url(#f2soft)"><rect x="20" y="310" width="260" height="76" rx="6" fill="#FFFFFF" stroke="#458F86" stroke-width="1.2"/></g>
+    <circle cx="50" cy="340" r="13" fill="#458F86"/><text x="50" y="345" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">5</text>
+    <text x="75" y="336" font-size="13" font-weight="700" fill="#0E1F33">Long-term system impact</text>
+    <text x="75" y="356" font-size="10.5" fill="#5A6878">Does it leave the system</text>
+    <text x="75" y="371" font-size="10.5" fill="#5A6878">more sustainable?</text>
+
+    <!-- connecting lines -->
+    <g stroke="#A8B5C2" stroke-width="1" stroke-dasharray="4,4">
+      <line x1="450" y1="303" x2="450" y2="211"/>
+      <line x1="540" y1="360" x2="640" y2="335"/>
+      <line x1="540" y1="440" x2="620" y2="540"/>
+      <line x1="360" y1="440" x2="280" y2="540"/>
+      <line x1="360" y1="360" x2="280" y2="335"/>
+    </g>
+  </svg>
+  <figcaption><span class="num">Figure 02</span>A proposed framework for evaluating AI as both a clinical and economic intervention. Each domain anchors to an existing methodological tradition: TRIPOD+AI / DECIDE-AI (1), CHEERS 2022 &amp; NICE ESF (2), activity-based costing (3), WHO 2021 and bias-audit methods (4), implementation science (5).</figcaption>
+</figure>
+
+<p>The framework is intended to be used at three points in a technology's life. At <strong>pre-adoption</strong>, hospitals and payers can apply it to define the evidence package required from a vendor. At <strong>early deployment</strong>, it shapes a structured evaluation plan along the lines of DECIDE-AI. At <strong>post-adoption</strong>, it supports continuous reassessment using real-world evidence — appropriate for a class of technologies whose performance changes over time.</p>
+
+<p>Different stakeholders apply different weights to different domains. Hospitals will often prioritise domains 2 and 3 (efficiency and implementation cost). Ministries and HTA agencies will weight domains 4 and 5 (equity and system impact) heavily. Vendors should be expected to address all five rather than only domain 1.</p>
+
+<div class="tbl-wrap">
+<table>
+  <caption><span class="num">Table 05</span>The AI Health-Economic Value (AI-HEV) Framework
+    <span class="note">Each domain anchors to an existing methodological tradition.</span>
+  </caption>
+  <thead><tr><th style="width:22%">Domain</th><th style="width:28%">Key question</th><th style="width:25%">Example indicators</th><th>Evidence needed</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. Clinical effectiveness</strong></td><td>Does the AI improve patient-relevant outcomes in real-world deployment?</td><td>Mortality, complications, time-to-treatment, PROMs.</td><td>Prospective &amp; external validation; TRIPOD+AI / DECIDE-AI.</td></tr>
+    <tr><td><strong>2. Economic efficiency</strong></td><td>Does it improve outcomes at acceptable cost?</td><td>Cost per QALY; cost per event avoided; BIA.</td><td>CHEERS 2022-compliant evaluation; payer-perspective BIA.</td></tr>
+    <tr><td><strong>3. Implementation cost</strong></td><td>What is the full lifecycle cost beyond licence?</td><td>One-off + recurring costs (integration, training, monitoring, retraining, governance).</td><td>Activity-based costing; NICE ESF Tier C templates.</td></tr>
+    <tr><td><strong>4. Equity and access</strong></td><td>Does it widen or narrow disparities?</td><td>Subgroup performance; access by population subgroup.</td><td>Subgroup validation; bias audit; equity-adjusted evaluation.</td></tr>
+    <tr><td><strong>5. Long-term system impact</strong></td><td>Does it leave the system more sustainable?</td><td>Clinician time recovered; RWE generated; AMR contribution.</td><td>Implementation science; longitudinal monitoring; system-level modelling.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>The five domains describe what to evaluate; they do not by themselves show where the value lands. Figure 3 re-expresses the same logic as the value created for each stakeholder group, making explicit that a single decision-support capability produces different — and separately measurable — benefits for patients, clinicians, hospitals, payers, the wider health system, and the workforce.</p>
+
+<figure>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 645" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">
+    <defs>
+      <radialGradient id="f3hub" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#1F3753"/><stop offset="100%" stop-color="#0E1F33"/>
+      </radialGradient>
+      <marker id="f3arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#1F6F8B"/>
+      </marker>
+      <filter id="f3soft" x="-10%" y="-10%" width="120%" height="120%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="2"/><feOffset dx="0" dy="2" result="offsetblur"/>
+        <feComponentTransfer><feFuncA type="linear" slope="0.13"/></feComponentTransfer>
+        <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <rect x="0" y="0" width="900" height="645" fill="#FFFFFF"/>
+    <text x="50" y="42" font-size="11" font-weight="600" fill="#1F6F8B" letter-spacing="3">FIGURE 03</text>
+    <text x="50" y="70" font-size="20" font-weight="700" fill="#0E1F33">Economic value map of healthcare AI</text>
+    <text x="50" y="90" font-size="11" fill="#5A6878">One decision-support capability, distinct value flows for each stakeholder group.</text>
+    <line x1="50" y1="100" x2="850" y2="100" stroke="#D8DDE3" stroke-width="0.6"/>
+
+    <!-- Center hub -->
+    <g filter="url(#f3soft)"><circle cx="450" cy="385" r="80" fill="url(#f3hub)"/></g>
+    <text x="450" y="378" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">AI decision</text>
+    <text x="450" y="396" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">support</text>
+    <text x="450" y="416" text-anchor="middle" font-size="10" fill="#C2CCD6">integrated in workflow</text>
+
+    <!-- Patients (top) -->
+    <g filter="url(#f3soft)"><rect x="305" y="135" width="290" height="78" rx="6" fill="#FFFFFF" stroke="#0E1F33" stroke-width="1.2"/></g>
+    <text x="322" y="162" font-size="13" font-weight="700" fill="#0E1F33">Patients</text>
+    <text x="322" y="182" font-size="10.5" fill="#5A6878">Fewer complications, faster diagnosis,</text>
+    <text x="322" y="197" font-size="10.5" fill="#5A6878">better adherence, equitable access.</text>
+
+    <!-- Clinicians (top-right) -->
+    <g filter="url(#f3soft)"><rect x="628" y="248" width="252" height="78" rx="6" fill="#FFFFFF" stroke="#1F6F8B" stroke-width="1.2"/></g>
+    <text x="645" y="275" font-size="13" font-weight="700" fill="#0E1F33">Clinicians</text>
+    <text x="645" y="295" font-size="10.5" fill="#5A6878">Lower cognitive burden;</text>
+    <text x="645" y="310" font-size="10.5" fill="#5A6878">faster, safer decisions.</text>
+
+    <!-- Hospitals (bottom-right) -->
+    <g filter="url(#f3soft)"><rect x="628" y="440" width="252" height="78" rx="6" fill="#FFFFFF" stroke="#1F6F8B" stroke-width="1.2"/></g>
+    <text x="645" y="467" font-size="13" font-weight="700" fill="#0E1F33">Hospitals</text>
+    <text x="645" y="487" font-size="10.5" fill="#5A6878">Shorter LOS, fewer readmissions,</text>
+    <text x="645" y="502" font-size="10.5" fill="#5A6878">better bed and theatre capacity.</text>
+
+    <!-- Payers (bottom) -->
+    <g filter="url(#f3soft)"><rect x="305" y="553" width="290" height="78" rx="6" fill="#FFFFFF" stroke="#458F86" stroke-width="1.2"/></g>
+    <text x="322" y="580" font-size="13" font-weight="700" fill="#0E1F33">Payers</text>
+    <text x="322" y="600" font-size="10.5" fill="#5A6878">Fewer avoidable costs;</text>
+    <text x="322" y="615" font-size="10.5" fill="#5A6878">more predictable budget impact.</text>
+
+    <!-- Health systems (bottom-left) -->
+    <g filter="url(#f3soft)"><rect x="20" y="440" width="262" height="78" rx="6" fill="#FFFFFF" stroke="#458F86" stroke-width="1.2"/></g>
+    <text x="37" y="467" font-size="13" font-weight="700" fill="#0E1F33">Health systems</text>
+    <text x="37" y="487" font-size="10.5" fill="#5A6878">Better population outcomes,</text>
+    <text x="37" y="502" font-size="10.5" fill="#5A6878">sustainability, AMR resilience.</text>
+
+    <!-- Workforce & training (top-left) -->
+    <g filter="url(#f3soft)"><rect x="20" y="248" width="262" height="78" rx="6" fill="#FFFFFF" stroke="#0E1F33" stroke-width="1.2"/></g>
+    <text x="37" y="275" font-size="13" font-weight="700" fill="#0E1F33">Workforce &amp; training</text>
+    <text x="37" y="295" font-size="10.5" fill="#5A6878">Capacity reallocated to high-value</text>
+    <text x="37" y="310" font-size="10.5" fill="#5A6878">work; AI literacy required.</text>
+
+    <!-- Arrows from hub to each box -->
+    <g stroke="#1F6F8B" stroke-width="1.6" fill="none">
+      <line x1="450" y1="305" x2="450" y2="216" marker-end="url(#f3arr)"/>
+      <line x1="526" y1="360" x2="624" y2="300" marker-end="url(#f3arr)"/>
+      <line x1="526" y1="410" x2="624" y2="462" marker-end="url(#f3arr)"/>
+      <line x1="450" y1="465" x2="450" y2="550" marker-end="url(#f3arr)"/>
+      <line x1="374" y1="410" x2="286" y2="462" marker-end="url(#f3arr)"/>
+      <line x1="374" y1="360" x2="286" y2="300" marker-end="url(#f3arr)"/>
+    </g>
+  </svg>
+  <figcaption><span class="num">Figure 03</span>AI creates economic value only when decision support produces measurable benefits for patients, clinicians, hospitals, payers, the wider health system, and the workforce. The same capability lands as a different — and separately measurable — outcome for each group.</figcaption>
+</figure>
+
+<!-- ============================================================ -->
+<!-- 9. CASE EXAMPLE                                               -->
+<!-- ============================================================ -->
+<h2><span class="eyebrow">Section 09</span>Mini case: AI-supported antibiotic prescribing</h2>
+
+<p>To illustrate the framework, consider a hypothetical AI tool that recommends empirical and targeted antibiotic therapy at the point of prescribing, integrated with the EHR and the local microbiology laboratory. <strong>This case is illustrative and does not report original patient-level outcomes; all expected effects below are proposed evaluation endpoints rather than observed results.</strong></p>
+
+<p><strong>Current problem.</strong> A 600-bed tertiary hospital observes guideline-discordant prescribing in roughly a quarter of empirical antibiotic decisions, high use of broad-spectrum carbapenems, and rising rates of <em>C. difficile</em> infection — broadly consistent with the international stewardship literature.</p>
+
+<p><strong>AI intervention.</strong> A clinical decision support tool combines patient-level data (renal function, allergies, prior cultures), local antibiogram data, and current guideline logic. It recommends the narrowest effective therapy with an explainable rationale and flags candidates for de-escalation 48–72 hours after empirical start.</p>
+
+<p><strong>Expected clinical effect.</strong> Higher guideline concordance; shorter time to targeted therapy; reduced broad-spectrum use; non-inferior mortality among bacteraemia patients.</p>
+
+<p><strong>Expected economic effect.</strong> Lower antibiotic spend per episode; modest reduction in length of stay; fewer antibiotic-associated adverse events; reduced 30-day readmissions; long-term contribution to slowing local resistance.</p>
+
+<p><strong>Possible risks.</strong> Alert fatigue and override; clinician deskilling; bias if the underlying microbiology data are unrepresentative; model drift as resistance patterns shift; cost overruns from integration, monitoring, and retraining.</p>
+
+<p><strong>Implementation requirements.</strong> EHR integration; microbiology data feed; clinical champion and stewardship pharmacist; training; alert design; governance committee responsible for monitoring performance and triggering retraining.</p>
+
+<div class="tbl-wrap">
+<table class="compact">
+  <caption><span class="num">Table 06</span>Hypothetical evaluation plan for AI-supported antibiotic decision support
+    <span class="note">Outcome list and directions are illustrative and follow CHEERS 2022 and DECIDE-AI conventions. Numbers in an actual evaluation would be pre-specified.</span>
+  </caption>
+  <thead><tr><th style="width:24%">Outcome category</th><th style="width:32%">Metric</th><th style="width:26%">Data source</th><th>Expected direction</th></tr></thead>
+  <tbody>
+    <tr><td>Prescribing appropriateness</td><td>% concordant with local guideline</td><td>EHR + audit</td><td><span class="arrow-up">↑</span></td></tr>
+    <tr><td>Antibiotic spectrum</td><td>DDD broad-spectrum / 1 000 pt-days</td><td>Pharmacy dispensing</td><td><span class="arrow-dn">↓</span></td></tr>
+    <tr><td>Time to appropriate therapy</td><td>Hours from sample to targeted therapy</td><td>EHR + microbiology</td><td><span class="arrow-dn">↓</span></td></tr>
+    <tr><td>Adverse drug events</td><td>Rate of <em>C. difficile</em> infection</td><td>Infection control</td><td><span class="arrow-dn">↓</span></td></tr>
+    <tr><td>Length of stay</td><td>Mean LOS for infection admissions</td><td>Admin data</td><td><span class="arrow-dn">↓ modest</span></td></tr>
+    <tr><td>30-day readmission</td><td>Same-infection readmission rate</td><td>EHR + admin</td><td><span class="arrow-dn">↓</span></td></tr>
+    <tr><td>Cost per patient episode</td><td>Drugs + bed-days + diagnostics</td><td>Hospital costing</td><td><span class="arrow-dn">↓</span></td></tr>
+    <tr><td>Antimicrobial resistance</td><td>Annual antibiogram trend</td><td>Antibiogram</td><td>Stabilise / improve</td></tr>
+    <tr><td>Clinician time</td><td>Minutes per prescribing decision</td><td>Time-and-motion subset</td><td><span class="arrow-dn">↓</span></td></tr>
+    <tr><td>Mortality (safety)</td><td>30-day all-cause mortality in bacteraemia</td><td>EHR + linked mortality</td><td>Non-inferior</td></tr>
+    <tr><td>Implementation cost</td><td>One-off + per-year deployment cost</td><td>Vendor + IT + training</td><td>Quantify, compare to value</td></tr>
+    <tr><td>Equity</td><td>Subgroup analysis (age, sex, deprivation, language)</td><td>EHR demographics</td><td>No disparity introduced</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="callout">
+  <span class="lbl">Key idea</span>
+  AI becomes valuable in healthcare not when it replaces clinicians, but when it converts clinical information into faster, safer, and more economically efficient decisions.
+</div>
+
+<!-- ============================================================ -->
+<!-- 7. CHALLENGES                                                 -->
+<!-- ============================================================ -->
+<h2><span class="eyebrow">Section 10</span>Challenges and limitations</h2>
+
+<p>A balanced economic appraisal of healthcare AI has to acknowledge several real obstacles.</p>
+
+<p><strong>Implementation costs are systematically under-reported.</strong> The visible cost is a licence; the hidden cost is integration, governance, training, monitoring, and ongoing retraining.<span class="cite">17,27</span> Without total-cost-of-ownership reporting, cost-effectiveness estimates are not credible.</p>
+
+<p><strong>Algorithmic bias is real.</strong> A widely used population-health algorithm in the US under-served Black patients because the proxy outcome — cost — was correlated with race.<span class="cite">18</span> Equity is therefore a domain of evaluation, not a footnote.</p>
+
+<p><strong>External validity is unreliable.</strong> Strong retrospective performance often fails to replicate in deployment, as the proprietary sepsis-model validation made clear.<span class="cite">16</span> Without prospective external validation, economic claims rest on shaky ground.<span class="cite">15</span></p>
+
+<p><strong>Workflow disruption may negate gains.</strong> Poorly designed CDS produces alert fatigue and override.<span class="cite">19</span> The recovered-time claim — central to many AI business cases — has rarely been rigorously costed.</p>
+
+<p><strong>Model drift erodes performance.</strong> Performance of clinical AI is not static; populations, practices, and data distributions shift. Single-point cost-effectiveness analyses overstate lifetime value if they ignore retraining and reassessment costs.</p>
+
+<p><strong>Regulatory and liability uncertainty remains.</strong> Adoption decisions depend on a settled framework for accountability when an algorithm contributes to harm — and that framework is still emerging.</p>
+
+<p><strong>AI may increase cost, not reduce it.</strong> A diagnostic tool that surfaces more incidental findings, generates more follow-up tests, or extends specialist workups can plausibly raise total spend. This must be modelled, not assumed away.</p>
+
+<p><strong>Equity is global as well as local.</strong> Most published AI-in-health evidence comes from a small number of high-resource health systems. Whether the economic case generalises to low- and middle-income settings is largely an open question.</p>
+
+<!-- ============================================================ -->
+<!-- 8. FUTURE RESEARCH                                            -->
+<!-- ============================================================ -->
+<h2><span class="eyebrow">Section 11</span>Future research agenda</h2>
+
+<p>Six questions deserve attention.</p>
+
+<ol class="numbered">
+  <li>How should AI-specific implementation costs be measured and reported?</li>
+  <li>Should AI be regulated and reimbursed more like a drug, a device, or healthcare infrastructure?</li>
+  <li>How should economic models account for model drift and retraining?</li>
+  <li>How should clinician time savings be credibly valued?</li>
+  <li>How should AI effects on antimicrobial resistance be modelled in pharmacoeconomic studies?</li>
+  <li>How should equity be formally integrated into AI cost-effectiveness analysis?</li>
+</ol>
+
+<div class="tbl-wrap">
+<table>
+  <caption><span class="num">Table 07</span>Future research questions for AI in healthcare economics</caption>
+  <thead><tr><th style="width:30%">Research question</th><th style="width:35%">Why it matters</th><th>Suggested method</th></tr></thead>
+  <tbody>
+    <tr><td>Measurement of AI-specific implementation cost</td><td>Headline CEA estimates are not credible without a transparent total-cost-of-ownership view.</td><td>Multi-site activity-based costing; consensus standard.</td></tr>
+    <tr><td>AI as drug / device / infrastructure for regulation &amp; reimbursement</td><td>Each model implies different evidence and reassessment cycles.</td><td>Comparative policy analysis across NICE, FDA, EMA, EUnetHTA, ICER.</td></tr>
+    <tr><td>Economic accounting for model drift</td><td>Static CEAs overstate lifetime value for learning systems.</td><td>Dynamic decision-analytic models with drift parameters.</td></tr>
+    <tr><td>Valuation of clinician time savings</td><td>The most cited and least credibly costed AI benefit.</td><td>Time-and-motion; reallocated-capacity modelling.</td></tr>
+    <tr><td>Pharmacoeconomic modelling of AI effects on AMR</td><td>AMR creates large tail costs that conventional horizons exclude.</td><td>Coupled epidemiological–economic models with WHO/GRAM scenarios.</td></tr>
+    <tr><td>Formal integration of equity in AI CEA</td><td>Bias is documented in deployed algorithms; equity is rarely an explicit endpoint.</td><td>Distributional cost-effectiveness analysis; equity-weighted ICERs.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ============================================================ -->
+<!-- 12. CRITICAL APPRAISAL                                        -->
+<!-- ============================================================ -->
+<h2><span class="eyebrow">Section 12</span>Critical appraisal of this seminar paper</h2>
+
+<div class="abstract">
+  <span class="lbl">Strengths, limitations &amp; next steps</span>
+  <p><strong>Strength.</strong> It connects AI evaluation explicitly to pharmacoeconomics and HTA, rather than treating adoption as a purely technical question.</p>
+  <p><strong>Strength.</strong> It proposes a simple five-domain framework usable by hospitals, payers, and researchers, with each domain anchored to an existing reporting or evaluation standard.</p>
+  <p><strong>Strength.</strong> It uses antibiotic stewardship as a concrete, measurable pharmacoeconomic example rather than a generic illustration.</p>
+  <p><strong>Limitation.</strong> It is a structured narrative synthesis, not a systematic review, and is the work of a single reviewer.</p>
+  <p><strong>Limitation.</strong> It contains no original cost-effectiveness model; the antibiotic case is hypothetical and reports no patient-level results.</p>
+  <p><strong>Future work.</strong> The framework can be developed into a scoping review, a Delphi-validated instrument, or a pilot economic evaluation (Section 11).</p>
+</div>
+
+<!-- ============================================================ -->
+<!-- 13. CONCLUSION                                                -->
+<!-- ============================================================ -->
+<h2><span class="eyebrow">Section 13</span>Conclusion</h2>
+
+<p>The discussion of AI in healthcare has been dominated by claims about performance and speed. These matter, but they are not sufficient grounds for adoption. Healthcare systems already have well-developed methods for asking whether a new technology delivers better outcomes per unit of cost, risk, and burden than the alternative. These methods can — and should — be applied to AI, with adjustments for the specific characteristics of software-based, learning, and updateable systems.</p>
+
+<p>The AI-HEV Framework proposed here is one structured way to ask that question, organised around five domains and anchored in existing evidence traditions. Its purpose is not to slow adoption of AI, but to make adoption decisions defensible to the patients, clinicians, payers, and ministries on whose behalf they are made.</p>
+
+<p class="pullquote">
+  The future of medical AI will not be decided by algorithms alone — it will be decided by whether those algorithms make healthcare measurably more effective, more equitable, and more affordable than what we already have.
+</p>
+
+<!-- ============================================================ -->
+<!-- 10. REFERENCES                                                -->
+<!-- ============================================================ -->
+<h2><span class="eyebrow">Section 14</span>References</h2>
+
+<div class="refs">
+  <ol>
+    <li>Topol EJ. High-performance medicine: the convergence of human and artificial intelligence. <em>Nat Med.</em> 2019;25(1):44–56.</li>
+    <li>Rajkomar A, Dean J, Kohane I. Machine learning in medicine. <em>N Engl J Med.</em> 2019;380(14):1347–58.</li>
+    <li>Beam AL, Kohane IS. Big data and machine learning in health care. <em>JAMA.</em> 2018;319(13):1317–8.</li>
+    <li>World Health Organization. Ethics and governance of artificial intelligence for health: WHO guidance. Geneva: WHO; 2021.</li>
+    <li>National Institute for Health and Care Excellence. Evidence standards framework for digital health technologies. London: NICE; 2018 (updated 2022).</li>
+    <li>Drummond MF, Sculpher MJ, Claxton K, Stoddart GL, Torrance GW. Methods for the economic evaluation of health care programmes. 4th ed. Oxford: OUP; 2015.</li>
+    <li>Sanders GD, Neumann PJ, Basu A, et al. Recommendations for conduct, methodological practices, and reporting of cost-effectiveness analyses: second panel on cost-effectiveness in health and medicine. <em>JAMA.</em> 2016;316(10):1093–103.</li>
+    <li>Husereau D, Drummond M, Augustovski F, et al. CHEERS 2022 Statement. <em>Value Health.</em> 2022;25(1):3–9.</li>
+    <li>Vasey B, Nagendran M, Campbell B, et al. DECIDE-AI reporting guideline. <em>BMJ.</em> 2022;377:e070904.</li>
+    <li>Collins GS, Moons KGM, Dhiman P, et al. TRIPOD+AI statement. <em>BMJ.</em> 2024;385:e078378.</li>
+    <li>Wolff J, Pauling J, Keck A, Baumbach J. The economic impact of artificial intelligence in health care: systematic review. <em>J Med Internet Res.</em> 2020;22(2):e16866.</li>
+    <li>Voets MM, Veltman J, Slump CH, Siesling S, Koffijberg H. Systematic review of health economic evaluations focused on AI in healthcare: the tortoise and the cheetah. <em>Value Health.</em> 2022;25(3):340–9.</li>
+    <li>Khanna NN, Maindarkar MA, Viswanathan V, et al. Economics of artificial intelligence in healthcare: diagnosis vs. treatment. <em>Healthcare (Basel).</em> 2022;10(12):2493.</li>
+    <li>McKinney SM, Sieniek M, Godbole V, et al. International evaluation of an AI system for breast cancer screening. <em>Nature.</em> 2020;577(7788):89–94.</li>
+    <li>Liu X, Faes L, Kale AU, et al. A comparison of deep learning performance against health-care professionals in detecting diseases from medical imaging: a systematic review and meta-analysis. <em>Lancet Digit Health.</em> 2019;1(6):e271–97.</li>
+    <li>Wong A, Otles E, Donnelly JP, et al. External validation of a widely implemented proprietary sepsis prediction model in hospitalized patients. <em>JAMA Intern Med.</em> 2021;181(8):1065–70.</li>
+    <li>Sendak MP, Ratliff W, Sarro D, et al. Real-world integration of a sepsis deep learning technology into routine clinical care: implementation study. <em>JMIR Med Inform.</em> 2020;8(7):e15182.</li>
+    <li>Obermeyer Z, Powers B, Vogeli C, Mullainathan S. Dissecting racial bias in an algorithm used to manage the health of populations. <em>Science.</em> 2019;366(6464):447–53.</li>
+    <li>Sutton RT, Pincock D, Baumgart DC, Sadowski DC, Fedorak RN, Kroeker KI. An overview of clinical decision support systems: benefits, risks, and strategies for success. <em>NPJ Digit Med.</em> 2020;3:17.</li>
+    <li>Porter ME. What is value in health care? <em>N Engl J Med.</em> 2010;363(26):2477–81.</li>
+    <li>Murray CJL, Ikuta KS, Sharara F, et al. Global burden of bacterial antimicrobial resistance in 2019: a systematic analysis. <em>Lancet.</em> 2022;399(10325):629–55.</li>
+    <li>World Health Organization. Global action plan on antimicrobial resistance. Geneva: WHO; 2015.</li>
+    <li>Rawson TM, Moore LSP, Hernandez B, et al. A systematic review of clinical decision support systems for antimicrobial management. <em>Clin Microbiol Infect.</em> 2017;23(8):524–32.</li>
+    <li>Goodman KE, Rodman AM, Morgan DJ. Preparing physicians for the clinical algorithm era. <em>N Engl J Med.</em> 2023;389(6):483–7.</li>
+    <li>Reddy S, Allan S, Coghlan S, Cooper P. A governance model for the application of AI in health care. <em>J Am Med Inform Assoc.</em> 2020;27(3):491–7.</li>
+    <li>OECD. Health at a glance 2023: OECD indicators. Paris: OECD Publishing; 2023.</li>
+    <li>Charow R, Jeyakumar T, Younus S, et al. Artificial intelligence education programs for health care professionals: scoping review. <em>JMIR Med Educ.</em> 2021;7(4):e31043.</li>
+    <li>Sounderajah V, Ashrafian H, Aggarwal R, et al. Developing specific reporting guidelines for diagnostic accuracy studies assessing AI interventions: the STARD-AI Steering Group. <em>Nat Med.</em> 2020;26(6):807–8.</li>
+    <li>Cresswell K, Williams R, Sheikh A. Developing and applying a formative evaluation framework for health information technology implementations: qualitative investigation. <em>J Med Internet Res.</em> 2020;22(6):e15068.</li>
+  </ol>
+</div>
+
+</div>
+</body>
+</html>

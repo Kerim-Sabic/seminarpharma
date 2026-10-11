@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <radialGradient id="centerGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1A3B5A"/>
+      <stop offset="100%" stop-color="#0F2940"/>
+    </radialGradient>
+    <filter id="soft2" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2"/>
+      <feOffset dx="0" dy="2" result="offsetblur"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.18"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="700" fill="#FFFFFF"/>
+
+  <text x="450" y="36" text-anchor="middle" font-size="18" font-weight="700" fill="#0F2940">The AI Health-Economic Value (AI-HEV) Framework</text>
+  <text x="450" y="58" text-anchor="middle" font-size="12" fill="#5A6470">Five domains for evaluating AI as both a clinical and an economic intervention</text>
+
+  <!-- Center hub -->
+  <g filter="url(#soft2)">
+    <circle cx="450" cy="370" r="92" fill="url(#centerGrad)"/>
+  </g>
+  <text x="450" y="358" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">AI in</text>
+  <text x="450" y="378" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">healthcare</text>
+  <text x="450" y="398" text-anchor="middle" font-size="11" fill="#C9D6E1">evaluated as a</text>
+  <text x="450" y="414" text-anchor="middle" font-size="11" fill="#C9D6E1">value intervention</text>
+
+  <!-- Pentagon points (5 domains) -->
+  <!-- Coordinates of pentagon vertices around center (450,370), radius ~230 -->
+  <!-- Top: 1 Clinical effectiveness -->
+  <g filter="url(#soft2)">
+    <rect x="305" y="100" width="290" height="80" rx="10" fill="#FFFFFF" stroke="#0F2940" stroke-width="1.4"/>
+  </g>
+  <circle cx="335" cy="130" r="14" fill="#0F2940"/>
+  <text x="335" y="135" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="360" y="128" font-size="14" font-weight="700" fill="#0F2940">Clinical effectiveness</text>
+  <text x="360" y="148" font-size="11" fill="#5A6470">Does it improve patient outcomes</text>
+  <text x="360" y="164" font-size="11" fill="#5A6470">in real-world deployment?</text>
+
+  <!-- Top-right: 2 Economic efficiency -->
+  <g filter="url(#soft2)">
+    <rect x="640" y="285" width="240" height="80" rx="10" fill="#FFFFFF" stroke="#2D6E8E" stroke-width="1.4"/>
+  </g>
+  <circle cx="670" cy="315" r="14" fill="#2D6E8E"/>
+  <text x="670" y="320" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="695" y="313" font-size="14" font-weight="700" fill="#0F2940">Economic efficiency</text>
+  <text x="695" y="333" font-size="11" fill="#5A6470">Does it improve outcomes</text>
+  <text x="695" y="349" font-size="11" fill="#5A6470">at acceptable cost?</text>
+
+  <!-- Bottom-right: 3 Implementation cost -->
+  <g filter="url(#soft2)">
+    <rect x="600" y="500" width="270" height="80" rx="10" fill="#FFFFFF" stroke="#2D6E8E" stroke-width="1.4"/>
+  </g>
+  <circle cx="630" cy="530" r="14" fill="#2D6E8E"/>
+  <text x="630" y="535" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="655" y="528" font-size="14" font-weight="700" fill="#0F2940">Implementation cost</text>
+  <text x="655" y="548" font-size="11" fill="#5A6470">What is the full lifecycle cost</text>
+  <text x="655" y="564" font-size="11" fill="#5A6470">beyond the licence fee?</text>
+
+  <!-- Bottom-left: 4 Equity and access -->
+  <g filter="url(#soft2)">
+    <rect x="30" y="500" width="260" height="80" rx="10" fill="#FFFFFF" stroke="#4A9B8E" stroke-width="1.4"/>
+  </g>
+  <circle cx="60" cy="530" r="14" fill="#4A9B8E"/>
+  <text x="60" y="535" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="85" y="528" font-size="14" font-weight="700" fill="#0F2940">Equity and access</text>
+  <text x="85" y="548" font-size="11" fill="#5A6470">Does it widen or narrow</text>
+  <text x="85" y="564" font-size="11" fill="#5A6470">disparities across patients?</text>
+
+  <!-- Top-left: 5 Long-term system impact -->
+  <g filter="url(#soft2)">
+    <rect x="20" y="285" width="260" height="80" rx="10" fill="#FFFFFF" stroke="#4A9B8E" stroke-width="1.4"/>
+  </g>
+  <circle cx="50" cy="315" r="14" fill="#4A9B8E"/>
+  <text x="50" y="320" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">5</text>
+  <text x="75" y="313" font-size="14" font-weight="700" fill="#0F2940">Long-term system impact</text>
+  <text x="75" y="333" font-size="11" fill="#5A6470">Does it leave the system</text>
+  <text x="75" y="349" font-size="11" fill="#5A6470">more sustainable?</text>
+
+  <!-- Connecting lines from hub to each domain -->
+  <g stroke="#A8B5C2" stroke-width="1.2" stroke-dasharray="4,4">
+    <line x1="450" y1="278" x2="450" y2="180"/>          <!-- to 1 (top) -->
+    <line x1="540" y1="335" x2="640" y2="305"/>          <!-- to 2 -->
+    <line x1="540" y1="415" x2="620" y2="510"/>          <!-- to 3 -->
+    <line x1="360" y1="415" x2="280" y2="510"/>          <!-- to 4 -->
+    <line x1="360" y1="335" x2="280" y2="305"/>          <!-- to 5 -->
+  </g>
+
+  <!-- Footer -->
+  <text x="450" y="660" text-anchor="middle" font-size="10" fill="#7A8390">Figure 2. Each domain anchors to an existing evidence tradition: TRIPOD+AI / DECIDE-AI (1), CHEERS 2022 &amp; NICE ESF (2),</text>
+  <text x="450" y="675" text-anchor="middle" font-size="10" fill="#7A8390">activity-based costing (3), WHO 2021 and bias-audit methods (4), implementation science (5).</text>
+</svg>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <radialGradient id="hubGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2D6E8E"/>
+      <stop offset="100%" stop-color="#0F2940"/>
+    </radialGradient>
+    <marker id="arrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2D6E8E"/>
+    </marker>
+    <filter id="soft3" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2"/>
+      <feOffset dx="0" dy="2" result="offsetblur"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.15"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="640" fill="#FFFFFF"/>
+
+  <text x="450" y="36" text-anchor="middle" font-size="18" font-weight="700" fill="#0F2940">Economic Value Map of AI in Healthcare</text>
+  <text x="450" y="58" text-anchor="middle" font-size="12" fill="#5A6470">A single AI decision-support layer creates different value flows for each stakeholder</text>
+
+  <!-- Center hub -->
+  <g filter="url(#soft3)">
+    <circle cx="450" cy="340" r="84" fill="url(#hubGrad)"/>
+  </g>
+  <text x="450" y="332" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">AI decision</text>
+  <text x="450" y="350" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">support</text>
+  <text x="450" y="372" text-anchor="middle" font-size="11" fill="#C9D6E1">integrated in workflow</text>
+
+  <!-- Stakeholder boxes around the hub -->
+  <!-- Patients (top) -->
+  <g filter="url(#soft3)">
+    <rect x="305" y="100" width="290" height="84" rx="10" fill="#FFFFFF" stroke="#0F2940" stroke-width="1.3"/>
+  </g>
+  <text x="320" y="128" font-size="14" font-weight="700" fill="#0F2940">Patients</text>
+  <text x="320" y="150" font-size="11" fill="#5A6470">Fewer complications, faster diagnosis,</text>
+  <text x="320" y="166" font-size="11" fill="#5A6470">better adherence, equitable access.</text>
+
+  <!-- Clinicians (top-right) -->
+  <g filter="url(#soft3)">
+    <rect x="630" y="220" width="250" height="84" rx="10" fill="#FFFFFF" stroke="#2D6E8E" stroke-width="1.3"/>
+  </g>
+  <text x="645" y="248" font-size="14" font-weight="700" fill="#0F2940">Clinicians</text>
+  <text x="645" y="270" font-size="11" fill="#5A6470">Lower cognitive burden,</text>
+  <text x="645" y="286" font-size="11" fill="#5A6470">faster, safer decisions.</text>
+
+  <!-- Hospitals (bottom-right) -->
+  <g filter="url(#soft3)">
+    <rect x="630" y="380" width="250" height="84" rx="10" fill="#FFFFFF" stroke="#2D6E8E" stroke-width="1.3"/>
+  </g>
+  <text x="645" y="408" font-size="14" font-weight="700" fill="#0F2940">Hospitals</text>
+  <text x="645" y="430" font-size="11" fill="#5A6470">Shorter LOS, fewer readmissions,</text>
+  <text x="645" y="446" font-size="11" fill="#5A6470">better bed and theatre capacity.</text>
+
+  <!-- Payers (bottom) -->
+  <g filter="url(#soft3)">
+    <rect x="305" y="500" width="290" height="84" rx="10" fill="#FFFFFF" stroke="#4A9B8E" stroke-width="1.3"/>
+  </g>
+  <text x="320" y="528" font-size="14" font-weight="700" fill="#0F2940">Payers</text>
+  <text x="320" y="550" font-size="11" fill="#5A6470">Fewer avoidable costs,</text>
+  <text x="320" y="566" font-size="11" fill="#5A6470">more predictable budget impact.</text>
+
+  <!-- Health systems (bottom-left) -->
+  <g filter="url(#soft3)">
+    <rect x="20" y="380" width="260" height="84" rx="10" fill="#FFFFFF" stroke="#4A9B8E" stroke-width="1.3"/>
+  </g>
+  <text x="35" y="408" font-size="14" font-weight="700" fill="#0F2940">Health systems</text>
+  <text x="35" y="430" font-size="11" fill="#5A6470">Better population outcomes,</text>
+  <text x="35" y="446" font-size="11" fill="#5A6470">sustainability, AMR &amp; chronic care.</text>
+
+  <!-- Workforce / training (top-left) -->
+  <g filter="url(#soft3)">
+    <rect x="20" y="220" width="260" height="84" rx="10" fill="#FFFFFF" stroke="#0F2940" stroke-width="1.3"/>
+  </g>
+  <text x="35" y="248" font-size="14" font-weight="700" fill="#0F2940">Workforce &amp; training</text>
+  <text x="35" y="270" font-size="11" fill="#5A6470">Capacity reallocated to high-value</text>
+  <text x="35" y="286" font-size="11" fill="#5A6470">clinical work; AI literacy needed.</text>
+
+  <!-- Arrows from hub to each box -->
+  <g stroke="#2D6E8E" stroke-width="1.6" fill="none">
+    <line x1="450" y1="256" x2="450" y2="184" marker-end="url(#arrow3)"/>      <!-- to Patients -->
+    <line x1="528" y1="306" x2="630" y2="252" marker-end="url(#arrow3)"/>      <!-- to Clinicians -->
+    <line x1="528" y1="374" x2="630" y2="412" marker-end="url(#arrow3)"/>      <!-- to Hospitals -->
+    <line x1="450" y1="424" x2="450" y2="500" marker-end="url(#arrow3)"/>      <!-- to Payers -->
+    <line x1="372" y1="374" x2="280" y2="412" marker-end="url(#arrow3)"/>      <!-- to Health systems -->
+    <line x1="372" y1="306" x2="280" y2="252" marker-end="url(#arrow3)"/>      <!-- to Workforce -->
+  </g>
+
+  <!-- Footer -->
+  <text x="450" y="618" text-anchor="middle" font-size="10" fill="#7A8390">Figure 3. The same AI capability creates distinct value flows for patients, clinicians, hospitals, payers, health systems, and the workforce.</text>
+</svg>
